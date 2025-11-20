@@ -1,0 +1,13 @@
+{
+  "name": "paddleocr-service",
+  "version": "1.0.0",
+  "description": "PaddleOCR service for accurate text extraction with bounding boxes",
+  "scripts": {
+    "setup": "python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt",
+    "dev": "source venv/bin/activate && python src/server.py",
+    "start": "source venv/bin/activate && python src/server.py"
+  },
+  "keywords": ["ocr", "paddleocr", "text-extraction"],
+  "author": "",
+  "license": "MIT"
+}
