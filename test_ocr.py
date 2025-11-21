@@ -43,7 +43,7 @@ def test_paddleocr(image_path):
             # Time the request
             print("   ⏳ Sending request to PaddleOCR service...")
             start_time = time.time()
-            response = requests.post(url, files=files, timeout=120)  # Increased to 120s
+            response = requests.post(url, files=files, timeout=180)  # 3 minutes for large images
             end_time = time.time()
             print(f"   ✓ Response received in {(end_time - start_time):.2f}s")
             

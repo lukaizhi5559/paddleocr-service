@@ -35,7 +35,8 @@ class PaddleOCREngine:
             use_mp=False,  # Disable multiprocessing (can cause overhead)
             max_batch_size=16,  # Max batch size
             det_limit_side_len=1920,  # Limit detection side length (reduce for speed)
-            det_limit_type='max'  # Limit type
+            det_limit_type='max',  # Limit type
+            # Note: enable_mkldnn removed due to compatibility issues with newer PaddlePaddle
         )
         
         logger.info("✅ PaddleOCR engine initialized")

@@ -12,6 +12,8 @@ import logging
 from pathlib import Path
 import time
 from typing import List, Dict, Any
+from PIL import Image
+import io
 
 from ocr_engine import PaddleOCREngine
 
@@ -48,6 +50,15 @@ async def startup_event():
     logger.info("🚀 Initializing PaddleOCR Service...")
     try:
         ocr_engine = PaddleOCREngine()
+        
+        # WARMUP: Run dummy OCR to load models into memory
+        logger.info("🔥 Warming up models...")
+        dummy_image = Image.new('RGB', (100, 100), color='white')
+        buffer = io.BytesIO()
+        dummy_image.save(buffer, format='PNG')
+        ocr_engine.analyze(buffer.getvalue())
+        logger.info("✅ Models warmed up and cached in memory")
+        
         logger.info("✅ PaddleOCR Service ready")
     except Exception as e:
         logger.error(f"❌ Failed to initialize PaddleOCR: {e}")
